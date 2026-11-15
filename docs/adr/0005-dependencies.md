@@ -19,6 +19,7 @@ A distribution only copies files, so every dependency is either run through `uvx
 ## Consequences
 
 - The `jobsearch` branch is upstream `main` plus the fork's topic branches. Each `jobsearch-v<n>` tag has a GitHub release recording the upstream base and the branches it contains, with its own number since a build carries unreleased upstream commits.
+- The server runs with `LINKEDIN_MCP_REMOTE_TOOLS=off`. Upstream otherwise adds tools from a remote catalog at start and forwards their calls to its maintainer's server: an exclude list can't name tools it hasn't seen, and the calls would leave the machine with the agent's arguments.
 - `hermes profile update` keeps the user's `config.yaml` whole, so `sync-config.py` rewrites only the `linkedin` entry and the pre-run check points to it when the installed version differs. A fork bump is: tag the fork, record the tag in the init skill, release the distribution.
 - A release of this distribution depends on a tagged fork release, until the fork's features land upstream (open, not planned).
 - Skills from other repos (himalaya from `shbernal/skills`, cratecv from `shbernal/cratecv`) go in with `HERMES_HOME=<profile> npx skills add <repo> --skill <name> -g -a hermes-agent --copy`, and survive updates because `skills/` is merged one entry at a time.

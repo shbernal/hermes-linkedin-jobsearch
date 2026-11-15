@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- LinkedIn server pinned to `jobsearch-v3-rc2`, which reads and sends the redesigned Easy Apply dialog. Run `/jobsearch-init` after updating.
+- The LinkedIn server's remote tool catalog is turned off, so the agent sees only the server's own tools.
+
 ## 0.2.0
 
 - Workspace `schema_version: 2`: self-explanatory `workspace.yaml` keys in autonomy, limits and timings sections, `employers/` for `companies/`, `market/<track>/postings/` for `offers/`, and `employer` for the `company` field and ball value. `/jobsearch-init` migrates a version 1 workspace.

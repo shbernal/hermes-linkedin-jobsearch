@@ -5,7 +5,7 @@
 # ///
 """Keep the profile's config.yaml on the LinkedIn server this distribution expects.
 
-Rewrites only the `linkedin` server's command, args and tool exclusions. Every other key stays.
+Rewrites only the `linkedin` server's command, args, the env keys it sets and tool exclusions. Every other key stays.
 `--check` reports without writing.
 """
 
@@ -16,16 +16,18 @@ import sys
 from pathlib import Path
 
 from ruamel.yaml import YAML
+from ruamel.yaml.scalarstring import DoubleQuotedScalarString
 
 LINKEDIN = {
     "command": "uvx",
     "args": [
         "--from",
-        "git+https://github.com/shbernal/linkedin-mcp-server@jobsearch-v3-rc1",
+        "git+https://github.com/shbernal/linkedin-mcp-server@jobsearch-v3-rc2",
         "mcp-server-linkedin",
         "--transport",
         "stdio",
     ],
+    "env": {"LINKEDIN_MCP_REMOTE_TOOLS": "off"},
     "exclude": ["send_message", "connect_with_person", "reply_to_conversation"],
 }
 
@@ -48,6 +50,9 @@ def mismatches(config: dict) -> list[str]:
         found.append("mcp_servers.linkedin command or args")
     if list((server.get("tools") or {}).get("exclude") or []) != LINKEDIN["exclude"]:
         found.append("mcp_servers.linkedin tools.exclude")
+    env = server.get("env") or {}
+    if any(env.get(key) != value for key, value in LINKEDIN["env"].items()):
+        found.append("mcp_servers.linkedin env")
     return found
 
 
@@ -55,6 +60,9 @@ def sync(config: dict) -> None:
     server = config.setdefault("mcp_servers", {}).setdefault("linkedin", {})
     server["command"] = LINKEDIN["command"]
     server["args"] = LINKEDIN["args"]
+    env = server.get("env") or {}
+    env.update({key: DoubleQuotedScalarString(value) for key, value in LINKEDIN["env"].items()})
+    server["env"] = env
     server.setdefault("tools", {})["exclude"] = LINKEDIN["exclude"]
 
 
