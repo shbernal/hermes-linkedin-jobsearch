@@ -4,6 +4,7 @@
 
 - LinkedIn server pinned to `jobsearch-v3-rc3`, which reads and sends the redesigned Easy Apply dialog. Run `/jobsearch-init` after updating.
 - The LinkedIn server's remote tool catalog is turned off, so the agent sees only the server's own tools.
+- The LinkedIn server's write confirmations are turned off, so `unattended` Easy Apply sends from scheduled runs and `approval` asks once. `workspace.yaml` stays the only gate.
 
 ## 0.2.0
 

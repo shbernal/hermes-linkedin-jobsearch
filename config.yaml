@@ -18,3 +18,5 @@ mcp_servers:
         - send_message
         - connect_with_person
         - reply_to_conversation
+    elicitation:
+      enabled: false
