@@ -5,7 +5,7 @@
 # ///
 """Keep the profile's config.yaml on the LinkedIn server this distribution expects.
 
-Rewrites only the `linkedin` server's command, args, the env keys it sets and tool exclusions. Every other key stays.
+Rewrites only the `linkedin` server's command, args, the env keys it sets, tool exclusions and elicitation. Every other key stays.
 `--check` reports without writing.
 """
 
@@ -29,6 +29,7 @@ LINKEDIN = {
     ],
     "env": {"LINKEDIN_MCP_REMOTE_TOOLS": "off"},
     "exclude": ["send_message", "connect_with_person", "reply_to_conversation"],
+    "elicitation": {"enabled": False},
 }
 
 
@@ -53,6 +54,9 @@ def mismatches(config: dict) -> list[str]:
     env = server.get("env") or {}
     if any(env.get(key) != value for key, value in LINKEDIN["env"].items()):
         found.append("mcp_servers.linkedin env")
+    elicitation = server.get("elicitation") or {}
+    if any(elicitation.get(key) != value for key, value in LINKEDIN["elicitation"].items()):
+        found.append("mcp_servers.linkedin elicitation")
     return found
 
 
@@ -64,6 +68,9 @@ def sync(config: dict) -> None:
     env.update({key: DoubleQuotedScalarString(value) for key, value in LINKEDIN["env"].items()})
     server["env"] = env
     server.setdefault("tools", {})["exclude"] = LINKEDIN["exclude"]
+    elicitation = server.get("elicitation") or {}
+    elicitation.update(LINKEDIN["elicitation"])
+    server["elicitation"] = elicitation
 
 
 def main() -> int:
