@@ -7,7 +7,7 @@ mcp_servers:
     command: uvx
     args:
       - --from
-      - git+https://github.com/shbernal/linkedin-mcp-server@jobsearch-v3-rc2
+      - git+https://github.com/shbernal/linkedin-mcp-server@jobsearch-v3-rc3
       - mcp-server-linkedin
       - --transport
       - stdio
