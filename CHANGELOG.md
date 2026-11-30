@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- LinkedIn server pinned to `jobsearch-v3-rc2`, which reads and sends the redesigned Easy Apply dialog. Run `/jobsearch-init` after updating.
+- LinkedIn server pinned to `jobsearch-v3-rc3`, which reads and sends the redesigned Easy Apply dialog. Run `/jobsearch-init` after updating.
 - The LinkedIn server's remote tool catalog is turned off, so the agent sees only the server's own tools.
 
 ## 0.2.0
