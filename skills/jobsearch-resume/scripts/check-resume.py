@@ -4,7 +4,7 @@
 # dependencies = ["pyyaml>=6"]
 # ///
 """Checks that every headline, bullet and skill line in a resume YAML cites a file under the
-workspace's profile/. Paths are relative to the workspace. With no arguments, checks
+workspace's profile/. Source paths are relative to profile/. Resume paths are relative to the workspace. With no arguments, checks
 resumes/*.yaml and every applications/*/resume.yaml. The layout and the rest of the schema are
 checked by cratecv."""
 

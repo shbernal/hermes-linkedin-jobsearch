@@ -52,7 +52,12 @@ def main() -> int:
     if added:
         paths = [str(p) for p in added]
         subprocess.run([*git, "add", "--", *paths], check=True)
-        subprocess.run([*git, "commit", "-q", "-m", "Add the template files the workspace lacks", "--", *paths], check=True)
+        # Restoring a deleted file can leave its contents identical to HEAD.
+        diff = subprocess.run([*git, "diff", "--cached", "--quiet", "--", *paths], check=False)
+        if diff.returncode == 1:
+            subprocess.run([*git, "commit", "-q", "-m", "Add the template files the workspace lacks", "--", *paths], check=True)
+        else:
+            diff.check_returncode()
     print(json.dumps({"path": str(target), "added": [str(p) for p in added]}))
     return 0
 

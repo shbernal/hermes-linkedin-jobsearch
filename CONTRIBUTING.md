@@ -10,11 +10,22 @@ Install your working tree as a separate profile, so an existing `jobsearch` prof
 hermes profile install ./ --name jobsearch-test --alias -y
 ```
 
-After a change, pick it up with:
+Both profiles use `~/jobsearch`. Use a separate home for end-to-end testing if you already have a workspace.
+
+To refresh the skills and `SOUL.md` while keeping the test profile’s `config.yaml`, run
 
 ```bash
 hermes profile update jobsearch-test
 ```
+
+Run the workspace tests and check the shipped LinkedIn configuration from the repo root with
+
+```bash
+python3 -m unittest discover -s tests -v
+uv run skills/jobsearch-init/scripts/sync-config.py --config config.yaml --check
+```
+
+The tests use temporary homes and require Git and uv. They need no LinkedIn account.
 
 The [architecture decisions](docs/adr/README.md) are the reference for what the skills do. [AGENTS.md](AGENTS.md) holds the rules every change follows.
 

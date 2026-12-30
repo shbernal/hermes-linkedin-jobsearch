@@ -123,7 +123,7 @@ A file in `issues/` describing a failure of the LinkedIn tools, atsfill or the s
 _Avoid_: bug report, ticket
 
 **Pre-run check**:
-`preflight.py`, run before each skill: workspace schema version and the LinkedIn server config.
+`preflight.py` checks the workspace schema, template files and LinkedIn configuration. It also flags a nonempty atsfill `submit-allowed` list when external sending is off. A passing check lasts for the session.
 _Avoid_: preflight (in prose), health check
 
 ## Flagged ambiguities

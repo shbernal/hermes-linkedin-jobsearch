@@ -10,7 +10,7 @@
 
 ## Consequences
 
-- `init.py` refuses a target that exists and isn't empty.
-- `workspace.yaml` records `schema_version`. Skills check it before running and point an outdated workspace to a migration, shipped with each layout change. A CI check that the template and the skills agree arrives with the first migration.
+- `init.py` refuses a nonempty directory unless it contains `workspace.yaml`. In an existing workspace it restores missing template files and preserves existing files.
+- The pre-run check reads `schema_version` from `workspace.yaml`. For version 1, `/jobsearch-init` runs `migrate.py` on a clean workspace before restoring missing files. The migration replaces the template READMEs and `AGENTS.md` in a dedicated commit.
 - Every empty folder carries a README saying what goes in it and in which format: the schema documentation, and what lets git track the folder.
 - The layout comes from the author's source setup, with its data stripped and its data rules kept. Its playbook rules moved into the skills.
