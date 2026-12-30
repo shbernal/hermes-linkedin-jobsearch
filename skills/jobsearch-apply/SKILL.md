@@ -27,8 +27,8 @@ Before any send:
 ## Easy Apply
 
 1. Dry run: `submit_easy_apply` without `confirm_submit`, answers keyed by the labels the form returned, `follow_company: false`. A field answered `Leave unchanged` is left out of the call.
-2. The dry run has to show every step reached, `complete: true`, every required field holding its answer, and the resume named on the form. A refusal is fixed in `answers.md`, then step 1 again. A typeahead nothing reaches, or a refusal the answers can't fix, is a hand-off with the refusal under `## Next action`.
-3. `submit_easy_apply` with `confirm_submit`, once. Its `confirmation` proves nothing: `get_job_details` reading `apply: applied` confirms the send. An unclear result is checked that way and never retried, since a second call is a second application.
+2. The dry run has to show every step reached, `form.complete: true`, every required field holding its answer, and the resume named on the form. A refusal is fixed in `answers.md`, then step 1 again. A typeahead nothing reaches, or a refusal the answers can't fix, is a hand-off with the refusal under `## Next action`.
+3. `submit_easy_apply` with `confirm_submit`, once. Its `confirmation` proves nothing: `get_job_details` reading `apply.type: applied` confirms the send. An unclear result is checked that way and never retried, since a second call is a second application.
 
 ## External forms
 

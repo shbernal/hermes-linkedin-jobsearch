@@ -22,7 +22,7 @@ LINKEDIN = {
     "command": "uvx",
     "args": [
         "--from",
-        "git+https://github.com/shbernal/linkedin-mcp-server@jobsearch-v3-rc3",
+        "mcp-server-linkedin==4.33.0",
         "mcp-server-linkedin",
         "--transport",
         "stdio",

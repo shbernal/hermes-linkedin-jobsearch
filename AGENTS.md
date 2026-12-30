@@ -4,7 +4,7 @@
   - `hermes profile install ./ --name jobsearch-test --alias -y` installs the working tree as a test profile
   - `hermes profile update jobsearch-test` picks up local changes
   - `uv run skills/jobsearch-init/scripts/sync-config.py --config config.yaml --check` checks that `config.yaml` carries the LinkedIn server the init skill records (also run by CI)
-  - A fork bump: tag the fork `jobsearch-v<n>`, update `LINKEDIN` in `sync-config.py` and `config.yaml`, release the distribution
+  - For a LinkedIn upgrade, update the PyPI pin in `sync-config.py`, run it against `config.yaml` and check the skill instructions against the new tool schemas.
 
 - Key documentation
   - [GLOSSARY.md](GLOSSARY.md): the domain terms. Use them, and avoid the words under `_Avoid_`

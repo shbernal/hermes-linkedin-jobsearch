@@ -33,7 +33,7 @@ HERMES_HOME=<profile> npx skills add shbernal/cratecv --skill cratecv -g -a herm
 
 ## 6. LinkedIn
 
-Run the `linkedin` server's command and args from `<profile>/config.yaml` with `--transport stdio` replaced by `--status`. When the session isn't valid, the same command with `--login` opens a browser where the user signs in. If it can't open a window from here, give the user that command to run in their own terminal. Then call `get_person_profile` on the user. It works when it returns their profile, and that output feeds step 8.
+Run the `linkedin` server's command and args from `<profile>/config.yaml` with `--transport stdio` replaced by `--status`. When the session isn't valid, the same command with `--login` opens a browser where the user signs in. If it can't open a window from here, give the user that command to run in their own terminal. Then call `get_my_profile` for the signed-in user and use the returned profile in step 8.
 
 ## 7. Reports
 

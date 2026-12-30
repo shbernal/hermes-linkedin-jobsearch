@@ -115,7 +115,7 @@ The profile itself holds only the skills and the configuration, so `hermes profi
 Scheduled runs report to the chat you choose during setup (Telegram, Discord, or the local log).
 An Advance report ends with the numbered list of ready entries, and you approve by replying to it.
 
-LinkedIn access goes through a pinned [fork of linkedin-mcp-server](https://github.com/shbernal/linkedin-mcp-server) that adds Easy Apply and job close-out tools.
+LinkedIn access goes through [mcp-server-linkedin 4.33.0](https://pypi.org/project/mcp-server-linkedin/4.33.0/). After a profile update, run `/jobsearch-init` to sync the server version, then start a new session.
 
 ## More
 

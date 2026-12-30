@@ -95,7 +95,7 @@ Getting an entry's drafts to the employer, through Easy Apply or an external for
 _Avoid_: apply (as a verb for the act itself), submit
 
 **Easy Apply**:
-LinkedIn's in-site application form, sent through the fork's `submit_easy_apply`.
+LinkedIn's in-site application form, sent through `submit_easy_apply`.
 
 **External form**:
 A hiring-system form outside LinkedIn, read, filled and sent through atsfill.
