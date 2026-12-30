@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed setup failing when it restored a missing template file identical to the committed copy.
 - Switched from the LinkedIn fork to `mcp-server-linkedin==4.33.0` on PyPI. Run `/jobsearch-init` after updating to sync the existing profile, then start a new session.
 - The LinkedIn server's remote tool catalog is turned off, so the agent sees only the server's own tools.
 - The LinkedIn server's write confirmations are turned off, so `unattended` Easy Apply sends from scheduled runs and `approval` asks once. `workspace.yaml` stays the only gate.

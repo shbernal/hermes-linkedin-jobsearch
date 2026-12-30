@@ -72,25 +72,27 @@ This creates a `jobsearch` profile and a `jobsearch` command next to your other 
   <img alt="A /jobsearch-init session: LinkedIn login, profile facts, criteria, autonomy, a first track and the scheduled runs" src="assets/setup-light.svg">
 </picture>
 
-Setup logs in to LinkedIn, builds your profile facts from LinkedIn and your CV, interviews you for your criteria, sets what may be sent without asking, creates a first track and schedules the jobs.
+Setup logs in to LinkedIn, builds your profile facts from LinkedIn, an optional CV and a short interview, interviews you for your criteria, sets what may be sent without asking, creates a first track and schedules the jobs.
 It can stop at any step: running it again picks up where it left off.
 
 Tested with `gpt-5.6-sol` through the `openai-codex` provider, and `glm-5.3` through `zai` on the Z.ai coding plan.
 
-## What it never does on its own
+## What the agent can do
+
+The settings in `~/jobsearch/workspace.yaml` control sending. During preparation, the agent can fill forms even when sending is off. A dry run can save answers or a resume on LinkedIn or the hiring system. External sends also require the system to be on atsfill’s `submit-allowed` list.
 
 | Action | Default | You can change it to |
 | --- | --- | --- |
 | Send Easy Apply | after you name the entry ("apply 1 and 3") | prepare only, or send unattended |
 | Send an external form | never: you send it yourself | after approval, or unattended |
+| Unsave or archive a LinkedIn job, or archive a conversation | up to 5 close-outs a day | change the daily limit |
 | Hide a job from LinkedIn search for good | never | on |
 | Archive email | never | on |
 | File an issue upstream when a tool fails | never: recorded in `~/jobsearch/issues/` with a link to file it | after asking, or unattended |
 | Message or connect with anyone | never: the tools are disabled | not available |
 
-Sends are capped at 2 a day by default, attended or not.
-Set issues to unattended if you can: upstream fixes come from these reports, and they carry the tool call, the system and the result, never your data.
-All of these live in `~/jobsearch/workspace.yaml`.
+Easy Apply and external forms share a default limit of 2 sends a day, including unattended sends.
+Issue records describe the tool call, system and result. You can review them in `~/jobsearch/issues/` before filing.
 
 > [!CAUTION]
 > LinkedIn's [user agreement](https://www.linkedin.com/legal/user-agreement) prohibits automated access to the site.
@@ -110,12 +112,12 @@ flowchart LR
 ```
 
 Everything personal lives in `~/jobsearch`, a git repository the agent commits to: your criteria, profile facts, resumes, employer dossiers and the pipeline.
-The profile itself holds only the skills and the configuration, so `hermes profile update jobsearch` never touches your data.
+`hermes profile update jobsearch` refreshes the skills and `SOUL.md`. It preserves your profile’s `config.yaml` and leaves the workspace untouched.
 
 Scheduled runs report to the chat you choose during setup (Telegram, Discord, or the local log).
 An Advance report ends with the numbered list of ready entries, and you approve by replying to it.
 
-LinkedIn access goes through [mcp-server-linkedin 4.33.0](https://pypi.org/project/mcp-server-linkedin/4.33.0/). After a profile update, run `/jobsearch-init` to sync the server version, then start a new session.
+LinkedIn access goes through [mcp-server-linkedin 4.33.0](https://pypi.org/project/mcp-server-linkedin/4.33.0/). After a profile update, run `/jobsearch-init` to sync the server configuration, then start a new session. If your workspace still uses schema version 1, commit pending changes first. Setup migrates the workspace to version 2 in a separate commit.
 
 ## More
 
