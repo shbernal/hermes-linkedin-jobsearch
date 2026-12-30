@@ -14,7 +14,7 @@ Open means `ready`, `applied`, `interviewing`, `offer` or `standby` in `pipeline
 A status changes only on evidence, and its Activity line names the source: `2026-09-21 applied, Greenhouse confirmation email`.
 
 - The user saying so is enough.
-- `applied` also takes a confirmation email, the job in `get_saved_jobs` at `stage: applied`, or `get_job_details` reading `apply: applied`. Never presume a `ready` entry went out.
+- `applied` also takes a confirmation email, the job in `get_saved_jobs` at `stage: applied`, or `get_job_details` reading `apply.type: applied`. Never presume a `ready` entry went out.
 
 ## Steps
 
@@ -22,7 +22,7 @@ A status changes only on evidence, and its Activity line names the source: `2026
 2. LinkedIn:
    - `get_saved_jobs` with `stage: applied`, once, for the `ready` entries. Raise `max_pages` when an old application is missing from the first pages.
    - `get_inbox`, then `get_conversation` on threads with recruiters, tracked employers or people from the dossiers. A role a recruiter brings gets a pipeline entry with `source: linkedin-inbound` at `new`.
-   - `get_job_details` only for `ready` entries still without evidence: its `apply` field reads `applied` or `closed`. Not `get_job_apply_url`, which leaves a "did you apply?" prompt on the posting.
+   - `get_job_details` only for `ready` entries still without evidence: check `apply.type` for `applied` or `closed`. A missing `apply` leaves the status unresolved.
 3. Update each entry as `pipeline/README.md` says: `status` and its `history` line, `ball`, `applied`, `updated`, an Activity line per event.
    - A closed posting with no evidence of applying becomes `closed`.
    - `applied` for `weeks_without_answer_until_ghosted` with no answer becomes `ghosted`.

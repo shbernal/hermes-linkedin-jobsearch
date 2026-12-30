@@ -56,6 +56,28 @@ jobs:
       - name: Check that the shipped config matches what sync-config records
         run: uv run -q skills/jobsearch-init/scripts/sync-config.py --config config.yaml --check
 
+      - name: Check that an existing profile picks up the LinkedIn pin
+        run: |
+          profile="$HERMES_HOME/profiles/jobsearch"
+          config="$RUNNER_TEMP/existing.yaml"
+          cat > "$config" <<'YAML'
+          mcp_servers:
+            other: {command: example}
+            linkedin:
+              command: uvx
+              args: [--from, git+https://github.com/shbernal/linkedin-mcp-server@jobsearch-v3-rc3, mcp-server-linkedin, --transport, stdio]
+              env: {CUSTOM: keep}
+          YAML
+          uv run -q "$profile/skills/jobsearch-init/scripts/sync-config.py" --config "$config"
+          uv run -q --no-project --with pyyaml python - "$config" <<'PY'
+          import sys, yaml
+          updated = yaml.safe_load(open(sys.argv[1]))
+          assert updated["mcp_servers"].pop("other") == {"command": "example"}
+          linkedin = updated["mcp_servers"]["linkedin"]
+          assert linkedin["env"].pop("CUSTOM") == "keep"
+          assert linkedin == yaml.safe_load(open("config.yaml"))["mcp_servers"]["linkedin"]
+          PY
+
       - name: Create a workspace from the installed template
         env:
           GIT_AUTHOR_NAME: ci

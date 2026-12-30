@@ -6,7 +6,7 @@ One failure that points at the LinkedIn tools, atsfill or the profile's skills r
 
 ```yaml
 ---
-repo: shbernal/atsfill   # shbernal/linkedin-mcp-server | shbernal/atsfill | shbernal/hermes-linkedin-jobsearch
+repo: shbernal/atsfill   # stickerdaniel/linkedin-mcp-server | shbernal/atsfill | shbernal/hermes-linkedin-jobsearch
 status: drafted          # drafted | awaiting-approval | filed
 url: https://github.com/shbernal/atsfill/issues/42   # once filed, or the existing issue it was added to
 first_seen: 2026-10-23
