@@ -2,12 +2,15 @@
 
 ## Unreleased
 
+## 0.3.0
+
+**Upgrading from 0.2.0** requires Hermes 0.23.2 or later. Run `hermes profile update jobsearch`, then run `/jobsearch-init` in the profile to sync the LinkedIn configuration. Start a new session afterward.
+
+- The profile now uses the upstream `mcp-server-linkedin==4.33.0` package from PyPI. The remote tool catalog is disabled so the agent sees only the server’s own tools.
+- Review your Easy Apply setting in `workspace.yaml`. The LinkedIn server no longer asks for a second confirmation. With `approval`, the agent asks once. With `unattended`, scheduled runs can submit applications without prompting.
+- The minimum Hermes version includes a fix for reinstalling a deleted profile under the same name.
 - Setup checks for cratecv 0.0.4 or newer. External forms use atsfill 0.0.12.dev266 or newer, including prereleases.
-- Requires Hermes 0.23.2 or later so you can reinstall a deleted profile under the same name.
-- Fixed setup failing when it restored a missing template file identical to the committed copy.
-- Switched from the LinkedIn fork to `mcp-server-linkedin==4.33.0` on PyPI. Run `/jobsearch-init` after updating to sync the existing profile, then start a new session.
-- The LinkedIn server's remote tool catalog is turned off, so the agent sees only the server's own tools.
-- The LinkedIn server's write confirmations are turned off, so `unattended` Easy Apply sends from scheduled runs and `approval` asks once. `workspace.yaml` stays the only gate.
+- Fixed a setup failure when restoring a missing template file identical to the committed copy.
 
 ## 0.2.0
 
