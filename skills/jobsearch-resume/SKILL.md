@@ -72,6 +72,8 @@ ${HERMES_SKILL_DIR}/scripts/resume check <resume.yaml> --json
 ${HERMES_SKILL_DIR}/scripts/resume build <resume.yaml> -o "<dir>/<PDF name>.pdf"
 ```
 
+Use the PDF only after a successful build. A failed build can leave an older PDF at the same path.
+
 `uv run ${HERMES_SKILL_DIR}/scripts/check-resume.py` with no arguments checks every resume. The PDF name rule is in `applications/README.md`, with the name from `profile/about.md`.
 
 ## Report

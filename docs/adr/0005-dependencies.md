@@ -5,14 +5,14 @@ The distribution copies files. Dependencies run through `uvx` or are offered by 
 | Dependency | Run as | Installed by |
 |---|---|---|
 | LinkedIn MCP | `uvx --from mcp-server-linkedin==<version> mcp-server-linkedin` | `uv`; init runs it with `--login` |
-| Forms | `uvx --prerelease allow atsfill@latest <command>` | `uv`; init offers `atsfill install-browser` (1.3 GB) and `atsfill login <system>` where needed |
+| Forms | `jobsearch-init/scripts/atsfill <command>` | `uv`; init offers `atsfill install-browser` (1.3 GB) and `atsfill login <system>` where needed |
 | Email (optional) | Himalaya CLI, read-only unless archiving is enabled ([0004](0004-action-policy.md)) | binary offered by init, skill via `npx skills` |
 | Resumes | cratecv | release binaries, skill via `npx skills` |
 
 ## Considered options
 
 - **Browser MCPs** (the source setup ran four or five): a CLI printing one JSON document costs fewer tokens than page snapshots and keeps no process or browser profile. A system atsfill returns `unsupported` for is read with Hermes' built-in browser.
-- **Pinning atsfill**: hiring systems and their bot detection change fast, and a pin would hold users on adapters that stopped working. Tool failures are fixed upstream instead: the agent drafts an issue without the user's data, and files it when `file_github_issues` allows ([0004](0004-action-policy.md)).
+- **Pinning atsfill**: hiring systems and their bot detection change fast, and a pin would hold users on adapters that stopped working. The wrapper sets a minimum version and refreshes atsfill through `uvx` with prereleases enabled. Tool failures are fixed upstream: the agent drafts an issue without the user's data, and files it when `file_github_issues` allows ([0004](0004-action-policy.md)).
 - **Maintaining a fork** would require separate releases for tools now available upstream.
 - **A profile-root or plugin `mcp.json`**: the first is copied but never read, the second can't filter tools, which [0004](0004-action-policy.md) relies on. The servers live in `mcp_servers` of the shipped `config.yaml`, with `${userHome}` where a path is needed (Hermes doesn't expand `~` in MCP args).
 
