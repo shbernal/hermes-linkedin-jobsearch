@@ -65,7 +65,7 @@ One page, and empty space at the bottom is an argument not made. Aim for the las
 
 To tailor for a posting, copy the track's base resume to `applications/<entry>/resume.yaml` and rework it for the posting and the track's market report.
 
-Every cratecv command goes through the wrapper, which checks the sources first and resolves paths from the workspace:
+Read the YAML format with `cratecv schema`. Run commands that take a resume through the wrapper, which checks sources and resolves paths from the workspace.
 
 ```bash
 ${HERMES_SKILL_DIR}/scripts/resume check <resume.yaml> --json
