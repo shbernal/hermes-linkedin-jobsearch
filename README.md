@@ -38,7 +38,7 @@ You decide what gets sent.
 
 ## Install
 
-You need [Hermes](https://hermes-agent.nousresearch.com) 0.22.2 or later, a LinkedIn account and [uv](https://docs.astral.sh/uv/).
+You need [Hermes](https://hermes-agent.nousresearch.com) 0.23.2 or later, a LinkedIn account and [uv](https://docs.astral.sh/uv/).
 Setup checks for the other tools (node, git, [cratecv](https://github.com/shbernal/cratecv) 0.0.4 or newer, optionally [Himalaya](https://github.com/pimalaya/himalaya) for email and [gh](https://cli.github.com) for filing issues) and offers to install what is missing.
 
 ```bash
@@ -127,7 +127,7 @@ LinkedIn access goes through [mcp-server-linkedin 4.33.0](https://pypi.org/proje
 [distribution]: distribution.yaml
 [version-badge]: https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fshbernal%2Fhermes-linkedin-jobsearch%2Fmain%2Fdistribution.yaml&query=%24.version&label=version&style=for-the-badge&color=7aa2f7
 [hermes]: https://hermes-agent.nousresearch.com
-[hermes-badge]: https://img.shields.io/badge/hermes-%E2%89%A50.22.2-bb9af7?style=for-the-badge
+[hermes-badge]: https://img.shields.io/badge/hermes-%E2%89%A50.23.2-bb9af7?style=for-the-badge
 [ci]: https://github.com/shbernal/hermes-linkedin-jobsearch/actions/workflows/ci.yml
 [ci-badge]: https://img.shields.io/github/actions/workflow/status/shbernal/hermes-linkedin-jobsearch/ci.yml?branch=main&label=install&style=for-the-badge&color=9ece6a
 [license]: LICENSE

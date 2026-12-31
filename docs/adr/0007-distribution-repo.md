@@ -1,6 +1,6 @@
 # A public distribution with an explicit file allowlist
 
-The distribution is `shbernal/hermes-linkedin-jobsearch`, public under MIT from the moment the skeleton installed, with `name: jobsearch` and `hermes_requires: ">=0.22.2"`. `distribution_owned` lists exactly `SOUL.md`, `config.yaml`, `skills/` and `distribution.yaml`, so repo files never reach a profile and no `mcp.json` ([0005](0005-dependencies.md)) or `cron/` ([0006](0006-personalization.md)) ships.
+The distribution is `shbernal/hermes-linkedin-jobsearch`, public under MIT from the moment the skeleton installed, with `name: jobsearch` and `hermes_requires: ">=0.23.2"`. `distribution_owned` lists exactly `SOUL.md`, `config.yaml`, `skills/` and `distribution.yaml`, so repo files never reach a profile and no `mcp.json` ([0005](0005-dependencies.md)) or `cron/` ([0006](0006-personalization.md)) ships.
 
 ## Consequences
 
