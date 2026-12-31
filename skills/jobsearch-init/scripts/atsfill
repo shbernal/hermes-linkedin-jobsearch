@@ -1,0 +1,2 @@
+#!/bin/sh
+exec uvx --prerelease allow --refresh-package atsfill 'atsfill>=0.0.12.dev266' "$@"

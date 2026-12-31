@@ -65,12 +65,14 @@ One page, and empty space at the bottom is an argument not made. Aim for the las
 
 To tailor for a posting, copy the track's base resume to `applications/<entry>/resume.yaml` and rework it for the posting and the track's market report.
 
-Every cratecv command goes through the wrapper, which checks the sources first and resolves paths from the workspace:
+Read the YAML format with `cratecv schema`. Run commands that take a resume through the wrapper, which checks sources and resolves paths from the workspace.
 
 ```bash
 ${HERMES_SKILL_DIR}/scripts/resume check <resume.yaml> --json
 ${HERMES_SKILL_DIR}/scripts/resume build <resume.yaml> -o "<dir>/<PDF name>.pdf"
 ```
+
+Use the PDF only after a successful build. A failed build can leave an older PDF at the same path.
 
 `uv run ${HERMES_SKILL_DIR}/scripts/check-resume.py` with no arguments checks every resume. The PDF name rule is in `applications/README.md`, with the name from `profile/about.md`.
 

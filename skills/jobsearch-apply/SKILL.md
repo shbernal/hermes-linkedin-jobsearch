@@ -32,7 +32,7 @@ Before any send:
 
 ## External forms
 
-The system's `submit_allowed` in `uvx --prerelease allow atsfill@latest status` has to name `default`, otherwise it's a hand-off. Rebuild `answers.json` from `answers.md`, then `atsfill send <apply_url> --answers answers.json -v`, once. Never pass `--resend`.
+Use `${HERMES_SKILL_DIR}/../jobsearch-init/scripts/atsfill` for all atsfill commands. The system's `submit_allowed` in `atsfill status` has to name `default`, otherwise it's a hand-off. Rebuild `answers.json` from `answers.md`, then `atsfill send <apply_url> --answers answers.json -v`, once. Never pass `--resend`.
 
 - `submitted`: the result's `evidence` goes on the Activity line, and its `warnings` go in the report.
 - `refused`: a `mismatch` or `invalid_answers` is fixed in `answers.md`, dry-run with `atsfill fill`, and sent again. `already_sent` means an earlier attempt may have gone: treat it as `unknown`. Any other refusal is a hand-off.

@@ -39,7 +39,7 @@ You decide what gets sent.
 ## Install
 
 You need [Hermes](https://hermes-agent.nousresearch.com) 0.23.2 or later, a LinkedIn account and [uv](https://docs.astral.sh/uv/).
-Setup checks for the other tools (node, git, [cratecv](https://github.com/shbernal/cratecv), optionally [Himalaya](https://github.com/pimalaya/himalaya) for email and [gh](https://cli.github.com) for filing issues) and offers to install what is missing.
+Setup checks for the other tools (node, git, [cratecv](https://github.com/shbernal/cratecv) 0.0.4 or newer, optionally [Himalaya](https://github.com/pimalaya/himalaya) for email and [gh](https://cli.github.com) for filing issues) and offers to install what is missing.
 
 ```bash
 hermes profile install github.com/shbernal/hermes-linkedin-jobsearch --alias

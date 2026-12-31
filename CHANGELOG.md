@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Setup checks for cratecv 0.0.4 or newer. External forms use atsfill 0.0.12.dev266 or newer, including prereleases.
 - Requires Hermes 0.23.2 or later so you can reinstall a deleted profile under the same name.
 - Fixed setup failing when it restored a missing template file identical to the committed copy.
 - Switched from the LinkedIn fork to `mcp-server-linkedin==4.33.0` on PyPI. Run `/jobsearch-init` after updating to sync the existing profile, then start a new session.
